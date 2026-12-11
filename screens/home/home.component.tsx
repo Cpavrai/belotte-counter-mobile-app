@@ -1,15 +1,32 @@
 import React, { useRef, useState } from "react";
-import { View, Image, TouchableOpacity, TextInput, type TextInputInstance, Keyboard, KeyboardAvoidingView, Platform, Text } from "react-native";
+import { View, Image, TouchableOpacity, type TextInputInstance, Keyboard, KeyboardAvoidingView, Platform, Text } from "react-native";
 import Style from "./home.style";
 import HomeFunctions from "./home.functions";
 import { GameContext } from "../../contexts/game.context";
+import ClearableInput from "./clearable-input.component";
+
+const DEFAULT_SCORE_MAX = 1000;
 
 const HomeComponent = ({ navigation: { navigate } }) => {
   const secondTeamNameInput = useRef<TextInputInstance>(null);
   const scoreMaxInput = useRef<TextInputInstance>(null);
   const [firstTeamName, setFirstTeamName] = useState("Équipe n°1");
   const [secondTeamName, setSecondTeamName] = useState("Équipe n°2");
-  const [scoreMax, setScoreMax] = useState(1000);
+  // Kept as text so the field can be emptied; parsed when the game starts.
+  const [scoreMax, setScoreMax] = useState(String(DEFAULT_SCORE_MAX));
+
+  const startGame = (setSession: Function) =>
+    HomeFunctions.startGame(
+      setSession,
+      {
+        teams: [
+          { name: firstTeamName, score: 0 },
+          { name: secondTeamName, score: 0 },
+        ],
+        scoreMax: parseInt(scoreMax, 10) || DEFAULT_SCORE_MAX,
+      },
+      navigate
+    );
 
   return (
     <KeyboardAvoidingView
@@ -28,46 +45,40 @@ const HomeComponent = ({ navigation: { navigate } }) => {
                 style={Style.image}
               ></Image>
               <View style={{flex: 0.5, width: "100%", alignItems: "center"}}>
-                <TextInput
-                    style={{ ...Style.font, ...Style.input }}
-                    value={firstTeamName}
-                    placeholder={"Nom de la première équipe"}
-                    onChangeText={(text) => setFirstTeamName(text)}
-                    enablesReturnKeyAutomatically
-                    clearButtonMode="while-editing"
-                    onSubmitEditing={() => secondTeamNameInput.current?.focus()}
-                    autoCapitalize="none"
-                    returnKeyType="next"
-                  >
-                </TextInput>
-                <TextInput
-                    style={{ ...Style.font, ...Style.input }}
-                    value={secondTeamName}
-                    placeholder={"Nom de la deuxième équipe"}
-                    onChangeText={(text) => setSecondTeamName(text)}
-                    enablesReturnKeyAutomatically
-                    clearButtonMode="while-editing"
-                    autoCapitalize="none"
-                    returnKeyType="next"
-                    ref={secondTeamNameInput}
-                    onSubmitEditing={() => scoreMaxInput.current?.focus()}
-                  >
-                </TextInput>
-                <TextInput
-                    style={{ ...Style.font, ...Style.input }}
-                    value={scoreMax.toString()}
-                    keyboardType={'numeric'}
-                    placeholder={"Nombre de point de la partie"}
-                    onChangeText={(text) => setScoreMax(parseInt(text))}
-                    enablesReturnKeyAutomatically
-                    clearButtonMode="while-editing"
-                    autoCapitalize="none"
-                    returnKeyType="go"
-                    ref={scoreMaxInput}
-                    onSubmitEditing={() => HomeFunctions.startGame(setSession, {teams: [{name: firstTeamName, score: 0},{name: secondTeamName, score: 0}], scoreMax: scoreMax}, navigate)}
-                  >
-                </TextInput>
-                <TouchableOpacity onPress={() => HomeFunctions.startGame(setSession, {teams: [{name: firstTeamName, score: 0},{name: secondTeamName, score: 0}], scoreMax: scoreMax}, navigate)} style={{ ...Style.font, ...Style.input, ...Style.button }}>
+                <ClearableInput
+                  style={{ ...Style.font, ...Style.input }}
+                  value={firstTeamName}
+                  placeholder={"Nom de la première équipe"}
+                  onChangeText={setFirstTeamName}
+                  enablesReturnKeyAutomatically
+                  onSubmitEditing={() => secondTeamNameInput.current?.focus()}
+                  autoCapitalize="none"
+                  returnKeyType="next"
+                />
+                <ClearableInput
+                  style={{ ...Style.font, ...Style.input }}
+                  value={secondTeamName}
+                  placeholder={"Nom de la deuxième équipe"}
+                  onChangeText={setSecondTeamName}
+                  enablesReturnKeyAutomatically
+                  autoCapitalize="none"
+                  returnKeyType="next"
+                  ref={secondTeamNameInput}
+                  onSubmitEditing={() => scoreMaxInput.current?.focus()}
+                />
+                <ClearableInput
+                  style={{ ...Style.font, ...Style.input }}
+                  value={scoreMax}
+                  keyboardType={'numeric'}
+                  placeholder={"Nombre de point de la partie"}
+                  onChangeText={(text) => setScoreMax(text.replace(/[^0-9]/g, ""))}
+                  enablesReturnKeyAutomatically
+                  autoCapitalize="none"
+                  returnKeyType="go"
+                  ref={scoreMaxInput}
+                  onSubmitEditing={() => startGame(setSession)}
+                />
+                <TouchableOpacity onPress={() => startGame(setSession)} style={{ ...Style.font, ...Style.input, ...Style.button }}>
                   <Text style={Style.buttonText}>Lancer la partie</Text>
                 </TouchableOpacity>
               </View>
