@@ -1,7 +1,7 @@
-import TeamType from "./Team";
+import type { TeamType } from "./Team";
 
 export interface SessionType {
-  teams: Array<TeamType>;
+  teams: TeamType[];
   scoreMax: number;
   setSession: Function;
 };

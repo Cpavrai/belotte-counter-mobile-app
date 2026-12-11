@@ -1,5 +1,5 @@
 node_modules/**/*
-.expo/*
+.expo/
 npm-debug.*
 *.jks
 *.p8
@@ -8,10 +8,9 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
+dist/
+/ios
+/android
 
 # macOS
 .DS_Store
-
-# lock files
-package-lock.json
-yarn.lock
