@@ -1,6 +1,9 @@
 import { StyleSheet } from "react-native";
 
 export default StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     backgroundColor: "white",
@@ -11,6 +14,38 @@ export default StyleSheet.create({
   },
   font: {
     fontSize: 20,
+  },
+  center: {
+    alignItems: "center",
+    padding: 40,
+  },
+  round: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "#F58874",
+    marginTop: 12,
+  },
+  noticeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+    minHeight: 20,
+    marginVertical: 8,
+  },
+  notice: {
+    fontSize: 14,
+    color: "#666",
+    textAlign: "center",
+  },
+  undo: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: "#F58874",
+  },
+  historyButton: {
+    position: "absolute",
+    right: 16,
   },
   hint: {
     fontSize: 14,
