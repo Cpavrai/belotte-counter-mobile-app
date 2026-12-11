@@ -33,6 +33,17 @@ export default StyleSheet.create({
   button: {
     backgroundColor: "#F58874",
   },
+  reroll: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 4,
+  },
+  rerollText: {
+    color: "#F58874",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
   buttonText: {
     textAlign: "center",
     color: "white",
