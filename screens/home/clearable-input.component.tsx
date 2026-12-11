@@ -13,8 +13,8 @@ import {
 } from "react-native";
 
 // Fallback when no keyboard event comes (hardware keyboard, web).
-const KEYBOARD_FALLBACK_DELAY = 500;
-const FADE_IN_DURATION = 200;
+const _KEYBOARD_FALLBACK_DELAY = 500;
+const _FADE_IN_DURATION = 200;
 
 /** The ✕ button; fades in each time it is mounted. */
 const ClearButton = ({ onPress }: { onPress: () => void }) => {
@@ -23,7 +23,7 @@ const ClearButton = ({ onPress }: { onPress: () => void }) => {
   useEffect(() => {
     const animation = Animated.timing(opacity, {
       toValue: 1,
-      duration: FADE_IN_DURATION,
+      duration: _FADE_IN_DURATION,
       useNativeDriver: Platform.OS !== "web",
     });
     animation.start();
@@ -31,17 +31,17 @@ const ClearButton = ({ onPress }: { onPress: () => void }) => {
   }, [opacity]);
 
   return (
-    <Animated.View style={[styles.clearButtonContainer, { opacity }]}>
+    <Animated.View style={[_styles.clearButtonContainer, { opacity }]}>
       <TouchableOpacity
         // onPressIn, not onPress: the press must land before the input blurs
         // (and removes this button), which happens on mouse down on web.
         onPressIn={onPress}
-        style={styles.clearButton}
+        style={_styles.clearButton}
         accessibilityRole="button"
         accessibilityLabel="Effacer"
         hitSlop={8}
       >
-        <Text style={styles.clearIcon}>✕</Text>
+        <Text style={_styles.clearIcon}>✕</Text>
       </TouchableOpacity>
     </Animated.View>
   );
@@ -70,7 +70,7 @@ const ClearableInput = ({ ref, style, value, onChangeText, onFocus, onBlur, ...p
       return undefined;
     }
     const subscription = Keyboard.addListener("keyboardDidShow", () => setSettled(true));
-    const timeout = setTimeout(() => setSettled(true), KEYBOARD_FALLBACK_DELAY);
+    const timeout = setTimeout(() => setSettled(true), _KEYBOARD_FALLBACK_DELAY);
     return () => {
       subscription.remove();
       clearTimeout(timeout);
@@ -92,11 +92,11 @@ const ClearableInput = ({ ref, style, value, onChangeText, onFocus, onBlur, ...p
   };
 
   return (
-    <View style={styles.wrapper}>
+    <View style={_styles.wrapper}>
       <TextInput
         {...props}
         ref={setRefs}
-        style={[style, styles.input]}
+        style={[style, _styles.input]}
         value={value}
         onChangeText={onChangeText}
         onFocus={(event) => {
@@ -118,7 +118,7 @@ const ClearableInput = ({ ref, style, value, onChangeText, onFocus, onBlur, ...p
   );
 };
 
-const styles = StyleSheet.create({
+const _styles = StyleSheet.create({
   wrapper: {
     width: "80%",
     marginVertical: 10,

@@ -7,7 +7,7 @@ import { GameContext } from "../../contexts/game.context";
 import ClearableInput from "./clearable-input.component";
 import { suggestTeamNames } from "./team-names";
 
-const DEFAULT_SCORE_MAX = 1000;
+const _DEFAULT_SCORE_MAX = 1000;
 
 const HomeComponent = ({ navigation: { navigate } }) => {
   const secondTeamNameInput = useRef<TextInputInstance>(null);
@@ -23,7 +23,7 @@ const HomeComponent = ({ navigation: { navigate } }) => {
     setSecondTeamName(second);
   };
   // Kept as text so the field can be emptied; parsed when the game starts.
-  const [scoreMax, setScoreMax] = useState(String(DEFAULT_SCORE_MAX));
+  const [scoreMax, setScoreMax] = useState(String(_DEFAULT_SCORE_MAX));
 
   const startGame = (setSession: Function) =>
     HomeFunctions.startGame(
@@ -34,7 +34,7 @@ const HomeComponent = ({ navigation: { navigate } }) => {
           { name: secondTeamName, score: 0 },
         ],
         rounds: [],
-        scoreMax: parseInt(scoreMax, 10) || DEFAULT_SCORE_MAX,
+        scoreMax: parseInt(scoreMax, 10) || _DEFAULT_SCORE_MAX,
       },
       navigate
     );

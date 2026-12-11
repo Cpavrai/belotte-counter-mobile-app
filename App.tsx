@@ -12,37 +12,37 @@ import {
 import GameComponent from "./screens/game/game.component";
 import HomeComponent from "./screens/home/home.component";
 
-const Stack = createStackNavigator();
+const _Stack = createStackNavigator();
 
-const gameContextValue = GameContextInitalState;
-gameContextValue.setSession = (data: object) => {
+const _gameContextValue = GameContextInitalState;
+_gameContextValue.setSession = (data: object) => {
   Object.keys(data).forEach((key) => {
-    gameContextValue[key] = data[key];
+    _gameContextValue[key] = data[key];
   });
 };
 
 export default function App() {
 
   return (
-    <GameContext.Provider value={gameContextValue}>
+    <GameContext.Provider value={_gameContextValue}>
         <View style={Style.container}>
           <NavigationContainer>
-            <Stack.Navigator id={undefined} initialRouteName="Home">
-              <Stack.Screen
+            <_Stack.Navigator id={undefined} initialRouteName="Home">
+              <_Stack.Screen
                 name="Home"
                 component={HomeComponent}
                 options={{
                   headerShown: false,
                 }}
               />
-              <Stack.Screen
+              <_Stack.Screen
                 name="Game"
                 component={GameComponent}
                 options={{
                   headerShown: false,
                 }}
               />
-              {/* <Stack.Screen
+              {/* <_Stack.Screen
                 name="Login"
                 component={LoginComponent}
                 options={() => ({
@@ -50,7 +50,7 @@ export default function App() {
                   headerBackTitleVisible: false,
                 })}
               /> */}
-            </Stack.Navigator>
+            </_Stack.Navigator>
           </NavigationContainer>
         </View>
     </GameContext.Provider>
