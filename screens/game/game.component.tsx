@@ -20,16 +20,16 @@ import { createRound, getTeamScores, type RoundType } from "../../models/Round";
 import type { TeamType } from "../../models/Team";
 
 // Minimum distance (px) for a gesture to count as a swipe.
-const SWIPE_THRESHOLD = 50;
+const _SWIPE_THRESHOLD = 50;
 // A left swipe starting this close (px) to the right screen edge opens the history.
-const EDGE_WIDTH = 24;
-const NOTICE_DURATION = 3000;
+const _EDGE_WIDTH = 24;
+const _NOTICE_DURATION = 3000;
 
 /**
  * Game screen swipes: down/up opens the score prompt for team 1/2, left goes to
  * the next round, and left from the right screen edge opens the history.
  */
-const createSwipeResponder = (
+const _createSwipeResponder = (
   nextRoundRef: { current: () => void },
   setTargetTeam: (team: number) => void,
   setHistoryOpen: (open: boolean) => void
@@ -45,13 +45,13 @@ const createSwipeResponder = (
     onMoveShouldSetPanResponder: (_, { dx, dy }) => Math.abs(dx) > 10 || Math.abs(dy) > 10,
     onPanResponderRelease: (_, { dx, dy }) => {
       if (Math.abs(dy) >= Math.abs(dx)) {
-        if (dy > SWIPE_THRESHOLD) {
+        if (dy > _SWIPE_THRESHOLD) {
           setTargetTeam(0);
-        } else if (dy < -SWIPE_THRESHOLD) {
+        } else if (dy < -_SWIPE_THRESHOLD) {
           setTargetTeam(1);
         }
-      } else if (dx < -SWIPE_THRESHOLD) {
-        if (touchStartX >= Dimensions.get("window").width - EDGE_WIDTH) {
+      } else if (dx < -_SWIPE_THRESHOLD) {
+        if (touchStartX >= Dimensions.get("window").width - _EDGE_WIDTH) {
           setHistoryOpen(true);
         } else {
           nextRoundRef.current();
@@ -89,13 +89,13 @@ const GameComponent = ({ navigation }) => {
 
   // Swipe handling is created once and calls the latest nextRound through a ref.
   // eslint-disable-next-line react-hooks/refs
-  const panResponder = useMemo(() => createSwipeResponder(nextRoundRef, setTargetTeam, setHistoryOpen), []);
+  const panResponder = useMemo(() => _createSwipeResponder(nextRoundRef, setTargetTeam, setHistoryOpen), []);
 
   useEffect(() => {
     if (notice === null) {
       return undefined;
     }
-    const timeout = setTimeout(() => setNotice(null), NOTICE_DURATION);
+    const timeout = setTimeout(() => setNotice(null), _NOTICE_DURATION);
     return () => clearTimeout(timeout);
   }, [notice]);
 

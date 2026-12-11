@@ -17,9 +17,9 @@ import Style from "./history.style";
 import { getRoundTotals, type RoundType } from "../../models/Round";
 import type { TeamType } from "../../models/Team";
 
-const ANIMATION_DURATION = 250;
+const _ANIMATION_DURATION = 250;
 // Minimum horizontal distance (px) for a swipe right to close the panel.
-const SWIPE_THRESHOLD = 50;
+const _SWIPE_THRESHOLD = 50;
 
 type Props = {
   visible: boolean;
@@ -31,7 +31,7 @@ type Props = {
 
 /** Right-side panel listing every round and the points entered in it. */
 /** Asks for confirmation; Alert is a no-op on web, so the browser dialog is used there. */
-const confirmDelete = (message: string, onConfirm: () => void) => {
+const _confirmDelete = (message: string, onConfirm: () => void) => {
   if (Platform.OS === "web") {
     if (window.confirm(message)) {
       onConfirm();
@@ -60,7 +60,7 @@ const HistoryPanel = ({ visible, onClose, onDeleteRound, rounds, teams }: Props)
     }
     const animation = Animated.timing(progress, {
       toValue: visible ? 1 : 0,
-      duration: ANIMATION_DURATION,
+      duration: _ANIMATION_DURATION,
       useNativeDriver: Platform.OS !== "web",
     });
     animation.start(({ finished }) => {
@@ -76,7 +76,7 @@ const HistoryPanel = ({ visible, onClose, onDeleteRound, rounds, teams }: Props)
       PanResponder.create({
         onMoveShouldSetPanResponder: (_, { dx, dy }) => dx > 10 && Math.abs(dx) > Math.abs(dy),
         onPanResponderRelease: (_, { dx }) => {
-          if (dx > SWIPE_THRESHOLD) {
+          if (dx > _SWIPE_THRESHOLD) {
             onClose();
           }
         },
@@ -136,7 +136,7 @@ const HistoryPanel = ({ visible, onClose, onDeleteRound, rounds, teams }: Props)
                     {round.entries.length > 0 && (
                       <TouchableOpacity
                         onPress={() =>
-                          confirmDelete(
+                          _confirmDelete(
                             isCurrent
                               ? `Tous les points de la manche n°${index + 1} seront effacés.`
                               : `La manche n°${index + 1} sera supprimée et les suivantes renumérotées.`,

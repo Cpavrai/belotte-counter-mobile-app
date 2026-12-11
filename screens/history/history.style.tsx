@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 
 // Same pink as the home screen's "Lancer la partie" button.
-const ACCENT = "#F58874";
+const _ACCENT = "#F58874";
 
 export default StyleSheet.create({
   backdrop: {
@@ -38,7 +38,7 @@ export default StyleSheet.create({
   },
   roundCurrent: {
     borderLeftWidth: 3,
-    borderLeftColor: ACCENT,
+    borderLeftColor: _ACCENT,
     paddingLeft: 10,
   },
   roundTitle: {
@@ -47,7 +47,7 @@ export default StyleSheet.create({
     flexShrink: 1,
   },
   roundTitleCurrent: {
-    color: ACCENT,
+    color: _ACCENT,
   },
   empty: {
     fontSize: 14,
