@@ -1,6 +1,5 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { AppearanceProvider } from "react-native-appearance";
 
 import React from 'react';
 import { View } from 'react-native';
@@ -13,21 +12,22 @@ import {
 import GameComponent from "./screens/game/game.component";
 import HomeComponent from "./screens/home/home.component";
 
+const Stack = createStackNavigator();
+
+const gameContextValue = GameContextInitalState;
+gameContextValue.setSession = (data: object) => {
+  Object.keys(data).forEach((key) => {
+    gameContextValue[key] = data[key];
+  });
+};
+
 export default function App() {
-  const Stack = createStackNavigator();
-  const gameContextValue = GameContextInitalState;
-  gameContextValue.setSession = (data: Object) => {
-    Object.keys(data).forEach((key) => {
-      gameContextValue[key] = data[key];
-    });
-  };
 
   return (
     <GameContext.Provider value={gameContextValue}>
-      <AppearanceProvider>
         <View style={Style.container}>
           <NavigationContainer>
-            <Stack.Navigator initialRouteName="Home">
+            <Stack.Navigator id={undefined} initialRouteName="Home">
               <Stack.Screen
                 name="Home"
                 component={HomeComponent}
@@ -53,7 +53,6 @@ export default function App() {
             </Stack.Navigator>
           </NavigationContainer>
         </View>
-      </AppearanceProvider>
     </GameContext.Provider>
   );
 }

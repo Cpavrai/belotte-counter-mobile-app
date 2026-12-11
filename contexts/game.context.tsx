@@ -1,5 +1,5 @@
 import React from 'react';
-import SessionType from '../models/Session';
+import type { SessionType } from '../models/Session';
 
 export const GameContextInitalState: SessionType = {
   teams: [

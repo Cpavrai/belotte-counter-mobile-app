@@ -1,8 +1,8 @@
 import Announce from "./Announce";
 
 export interface RoundType {
-  points: Array<number>;
-  announces: Array<Announce>;
+  points: number[];
+  announces: Announce[];
 };
 
 export default RoundType;

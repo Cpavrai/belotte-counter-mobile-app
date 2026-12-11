@@ -1,5 +1,5 @@
 import React from "react";
-import { View, TextInput, Text } from "react-native";
+import { View, Text } from "react-native";
 import Style from "./game.style";
 import { GameContext } from "../../contexts/game.context";
 
