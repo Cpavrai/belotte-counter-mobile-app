@@ -2,16 +2,26 @@ import React, { useRef, useState } from "react";
 import { View, Image, TouchableOpacity, type TextInputInstance, Keyboard, KeyboardAvoidingView, Platform, Text } from "react-native";
 import Style from "./home.style";
 import HomeFunctions from "./home.functions";
+import { Ionicons } from "@expo/vector-icons";
 import { GameContext } from "../../contexts/game.context";
 import ClearableInput from "./clearable-input.component";
+import { suggestTeamNames } from "./team-names";
 
 const DEFAULT_SCORE_MAX = 1000;
 
 const HomeComponent = ({ navigation: { navigate } }) => {
   const secondTeamNameInput = useRef<TextInputInstance>(null);
   const scoreMaxInput = useRef<TextInputInstance>(null);
-  const [firstTeamName, setFirstTeamName] = useState("Équipe n°1");
-  const [secondTeamName, setSecondTeamName] = useState("Équipe n°2");
+  // Random suggestions, picked when the screen opens and re-rolled with the dice.
+  const [suggestedNames] = useState(suggestTeamNames);
+  const [firstTeamName, setFirstTeamName] = useState(suggestedNames[0]);
+  const [secondTeamName, setSecondTeamName] = useState(suggestedNames[1]);
+
+  const rerollTeamNames = () => {
+    const [first, second] = suggestTeamNames();
+    setFirstTeamName(first);
+    setSecondTeamName(second);
+  };
   // Kept as text so the field can be emptied; parsed when the game starts.
   const [scoreMax, setScoreMax] = useState(String(DEFAULT_SCORE_MAX));
 
@@ -67,6 +77,16 @@ const HomeComponent = ({ navigation: { navigate } }) => {
                   ref={secondTeamNameInput}
                   onSubmitEditing={() => scoreMaxInput.current?.focus()}
                 />
+                <TouchableOpacity
+                  onPress={rerollTeamNames}
+                  style={Style.reroll}
+                  accessibilityRole="button"
+                  accessibilityLabel="Proposer d'autres noms d'équipe"
+                  hitSlop={8}
+                >
+                  <Ionicons name="dice-outline" size={20} color="#F58874" />
+                  <Text style={Style.rerollText}>Autres noms</Text>
+                </TouchableOpacity>
                 <ClearableInput
                   style={{ ...Style.font, ...Style.input }}
                   value={scoreMax}
