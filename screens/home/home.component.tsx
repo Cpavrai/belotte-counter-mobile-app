@@ -23,6 +23,7 @@ const HomeComponent = ({ navigation: { navigate } }) => {
           { name: firstTeamName, score: 0 },
           { name: secondTeamName, score: 0 },
         ],
+        rounds: [],
         scoreMax: parseInt(scoreMax, 10) || DEFAULT_SCORE_MAX,
       },
       navigate

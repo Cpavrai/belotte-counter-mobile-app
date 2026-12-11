@@ -11,6 +11,7 @@ export const GameContextInitalState: SessionType = {
       score: 0
     }
   ],
+  rounds: [],
   scoreMax: 1000,
   setSession: () => {}
 };
