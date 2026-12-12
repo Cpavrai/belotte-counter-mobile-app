@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Style from "./game.style";
 import { GameContext } from "../../contexts/game.context";
 import Confetti from "./confetti.component";
+import ScoreBar from "./score-bar.component";
 import HistoryPanel from "../history/history.component";
 import { createRound, getTeamScores, type RoundType } from "../../models/Round";
 import type { TeamType } from "../../models/Team";
@@ -166,9 +167,15 @@ const GameComponent = ({ navigation }) => {
       <View style={Style.container} {...panResponder.panHandlers}>
         <Text style={Style.hint}>↓ {teams[0].name}</Text>
         <View style={Style.center}>
-          <Text style={Style.font}>{teams[0].name} : {scores[0]}</Text>
-          <Text style={Style.font}>{teams[1].name} : {scores[1]}</Text>
-          <Text style={Style.font}>Score max : {session.scoreMax}</Text>
+          <View style={Style.scoreMax}>
+            <Ionicons name="flag-outline" size={14} color="#888" />
+            <Text style={Style.scoreMaxText}>Objectif {session.scoreMax} pts</Text>
+          </View>
+          <Text style={[Style.teamName, Style.team1]}>{teams[0].name}</Text>
+          <Text style={[Style.teamScore, Style.team1]}>{scores[0]}</Text>
+          <ScoreBar scores={scores} />
+          <Text style={[Style.teamScore, Style.team2]}>{scores[1]}</Text>
+          <Text style={[Style.teamName, Style.team2]}>{teams[1].name}</Text>
           <Text style={Style.round}>Manche n°{rounds.length}</Text>
           <View style={Style.noticeRow}>
             <Text style={Style.notice}>{notice?.message ?? ""}</Text>

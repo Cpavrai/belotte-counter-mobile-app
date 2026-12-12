@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { FONTS } from "../../constants/fonts";
 
 // Same pink as the home screen's "Lancer la partie" button.
 const _ACCENT = "#F58874";
@@ -23,9 +24,9 @@ export default StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: "bold",
     paddingHorizontal: 20,
     marginBottom: 12,
+    fontFamily: FONTS.bold,
   },
   list: {
     paddingHorizontal: 20,
@@ -43,8 +44,8 @@ export default StyleSheet.create({
   },
   roundTitle: {
     fontSize: 16,
-    fontWeight: "bold",
     flexShrink: 1,
+    fontFamily: FONTS.bold,
   },
   roundTitleCurrent: {
     color: _ACCENT,
@@ -53,6 +54,7 @@ export default StyleSheet.create({
     fontSize: 14,
     color: "#999",
     fontStyle: "italic",
+    fontFamily: FONTS.regular,
   },
   row: {
     flexDirection: "row",
@@ -63,10 +65,12 @@ export default StyleSheet.create({
     fontSize: 15,
     flexShrink: 1,
     marginRight: 8,
+    fontFamily: FONTS.regular,
   },
   rowPoints: {
     fontSize: 15,
     fontVariant: ["tabular-nums"],
+    fontFamily: FONTS.regular,
   },
   roundHeader: {
     flexDirection: "row",
@@ -88,10 +92,11 @@ export default StyleSheet.create({
     color: "#666",
     flexShrink: 1,
     marginRight: 8,
+    fontFamily: FONTS.regular,
   },
   totalPoints: {
     fontSize: 14,
-    fontWeight: "bold",
     fontVariant: ["tabular-nums"],
+    fontFamily: FONTS.bold,
   },
 });

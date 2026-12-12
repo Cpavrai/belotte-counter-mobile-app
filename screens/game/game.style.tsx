@@ -1,4 +1,6 @@
 import { StyleSheet } from "react-native";
+import { FONTS } from "../../constants/fonts";
+import { TEAM_COLORS } from "../../constants/colors";
 
 export default StyleSheet.create({
   screen: {
@@ -14,16 +16,51 @@ export default StyleSheet.create({
   },
   font: {
     fontSize: 20,
+    fontFamily: FONTS.regular,
   },
   center: {
     alignItems: "center",
+    alignSelf: "stretch",
     padding: 40,
+  },
+  teamName: {
+    fontSize: 20,
+    textAlign: "center",
+    fontFamily: FONTS.bold,
+  },
+  teamScore: {
+    fontSize: 40,
+    textAlign: "center",
+    fontVariant: ["tabular-nums"],
+    marginVertical: 8,
+    fontFamily: FONTS.extraBold,
+  },
+  team1: {
+    color: TEAM_COLORS[0],
+  },
+  team2: {
+    color: TEAM_COLORS[1],
+  },
+  scoreMax: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 48,
+    paddingVertical: 4,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    backgroundColor: "#F2F2F2",
+  },
+  scoreMaxText: {
+    fontSize: 14,
+    color: "#888",
+    fontFamily: FONTS.semiBold,
   },
   round: {
     fontSize: 20,
-    fontWeight: "bold",
-    color: "#F58874",
-    marginTop: 12,
+    color: "#444",
+    marginTop: 48,
+    fontFamily: FONTS.bold,
   },
   noticeRow: {
     flexDirection: "row",
@@ -37,11 +74,12 @@ export default StyleSheet.create({
     fontSize: 14,
     color: "#666",
     textAlign: "center",
+    fontFamily: FONTS.regular,
   },
   undo: {
     fontSize: 14,
-    fontWeight: "bold",
     color: "#F58874",
+    fontFamily: FONTS.bold,
   },
   historyButton: {
     position: "absolute",
@@ -50,6 +88,7 @@ export default StyleSheet.create({
   hint: {
     fontSize: 14,
     color: "#999",
+    fontFamily: FONTS.regular,
   },
   modalBackdrop: {
     flex: 1,
@@ -90,6 +129,7 @@ export default StyleSheet.create({
   },
   buttonText: {
     fontSize: 16,
+    fontFamily: FONTS.regular,
   },
   buttonTextPrimary: {
     color: "white",
@@ -119,16 +159,16 @@ export default StyleSheet.create({
   },
   victoryTitle: {
     fontSize: 32,
-    fontWeight: "bold",
     color: "white",
     textAlign: "center",
     marginBottom: 16,
+    fontFamily: FONTS.bold,
   },
   victoryScore: {
     fontSize: 20,
-    fontWeight: "bold",
     color: "white",
     marginVertical: 4,
+    fontFamily: FONTS.bold,
   },
   victoryButton: {
     marginTop: 32,
@@ -136,6 +176,6 @@ export default StyleSheet.create({
   },
   victoryButtonText: {
     color: "#F58874",
-    fontWeight: "bold",
+    fontFamily: FONTS.bold,
   },
 });

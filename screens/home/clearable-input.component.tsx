@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { FONTS } from "../../constants/fonts";
 
 // Fallback when no keyboard event comes (hardware keyboard, web).
 const _KEYBOARD_FALLBACK_DELAY = 500;
@@ -144,7 +145,7 @@ const _styles = StyleSheet.create({
   clearIcon: {
     color: "white",
     fontSize: 9,
-    fontWeight: "bold",
+    fontFamily: FONTS.bold,
   },
 });
 
