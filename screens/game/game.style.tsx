@@ -5,6 +5,8 @@ import { TEAM_COLORS } from "../../constants/colors";
 export default StyleSheet.create({
   screen: {
     flex: 1,
+    // Swipes are mouse drags on web: without this they select text first.
+    userSelect: "none",
   },
   container: {
     flex: 1,
