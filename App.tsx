@@ -1,8 +1,11 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
+import { FONT_FILES } from './constants/fonts';
 import Style from './App.style';
 import {
   GameContext,
@@ -11,6 +14,9 @@ import {
 
 import GameComponent from "./screens/game/game.component";
 import HomeComponent from "./screens/home/home.component";
+
+// Keep the splash screen up until the fonts are loaded, so text never shows in a fallback font.
+SplashScreen.preventAutoHideAsync();
 
 const _Stack = createStackNavigator();
 
@@ -22,6 +28,18 @@ _gameContextValue.setSession = (data: object) => {
 };
 
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts(FONT_FILES);
+  const ready = fontsLoaded || fontError !== null;
+
+  useEffect(() => {
+    if (ready) {
+      SplashScreen.hideAsync();
+    }
+  }, [ready]);
+
+  if (!ready) {
+    return null;
+  }
 
   return (
     <GameContext.Provider value={_gameContextValue}>

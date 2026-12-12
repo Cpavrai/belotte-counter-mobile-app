@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { FONTS } from "../../constants/fonts";
 
 export default StyleSheet.create({
   container: {
@@ -21,6 +22,7 @@ export default StyleSheet.create({
   },
   font: {
     fontSize: 20,
+    fontFamily: FONTS.regular,
   },
   input: {
     marginVertical: 10,
@@ -42,13 +44,12 @@ export default StyleSheet.create({
   rerollText: {
     color: "#F58874",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: FONTS.bold,
   },
   buttonText: {
     textAlign: "center",
     color: "white",
-    fontFamily: "Arial",
-    fontWeight: "bold",
-    fontSize: 20
+    fontSize: 20,
+    fontFamily: FONTS.bold,
   },
 });
